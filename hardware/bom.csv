@@ -1,0 +1,17 @@
+Ref,Qty,Description,Example part / spec,Notes
+J1,1,3.5mm TRS stereo plug (source-device side),Retractable / 2-position custom plug (see cad/),Core mechanical element - prototype-dependent
+J2,1,3.5mm TRS stereo jack (AUX OUT),PCB-mount 3.5mm TRS jack (e.g. Switchcraft/CUI style),Output to amplifier
+K1,1,DPDT signal relay 5V coil,Omron G6K-2F-Y DC5 or equivalent,Passes ground-referenced audio without clipping - verify availability
+Q1,1,N-channel MOSFET or NPN transistor (coil driver),2N7002 / BC547,Logic-level drive from ESP32 GPIO
+D1,1,Flyback diode,1N4148 / 1N4007,Across relay coil
+R1,1,Gate/base resistor,1k,
+R2,1,Gate pull-down,100k,Keeps relay OFF during ESP32 boot
+U1,1,ESP32 dev module (or ESP32-C3 mini),ESP32-WROOM-32 / ESP32-C3-DevKitM,BLE + GPIO
+SW1,1,Tactile push button,6x6mm,Toggle control
+LED1,1,Status LED,3mm,With 330R series resistor
+R3,1,LED resistor,330R,
+J3,1,USB-C power connector (5V only),USB-C breakout / receptacle,Power from a USB port or phone charger
+U2,1,3.3V LDO (if board lacks one),AMS1117-3.3,Often already on dev board
+U3,1,IR receiver (optional),TSOP4838 / VS1838B,Only if ENABLE_IR is used
+C1,1,Bulk capacitor,100uF,Near relay / ESP32 supply
+OPT-R,1,Optional dummy load footprint,10k-32R (test),For devices that need a load to confirm detection - experimental
